@@ -1,0 +1,47 @@
+cabal-version:      2.4
+name:               facilguide
+version:            0.1.0.0
+synopsis:           Internationalisation helpers for the Facil.guide platform
+description:
+  Haskell utilities for multi-language content on the Facil.guide
+  platform. Provides locale detection, localised URL path construction,
+  hreflang tag generation, and language metadata used across the
+  Facil.guide ecosystem.
+  .
+  Facil.guide is a multilingual technology guide for senior audiences,
+  available in five languages. Learn more at <https://facil.guide>.
+
+homepage:           https://facil.guide
+bug-reports:        https://github.com/arnaudleroy-studio/facilguide-haskell/issues
+license:            MIT
+license-file:       LICENSE
+author:             Arnaud Leroy
+maintainer:         arnaudleroy.studio@gmail.com
+category:           Web, Text
+build-type:         Simple
+extra-doc-files:    README.md, CHANGELOG.md
+
+source-repository head
+  type:     git
+  location: https://github.com/arnaudleroy-studio/facilguide-haskell.git
+
+library
+  exposed-modules:  FacilGuide
+  build-depends:
+      base       >= 4.7 && < 5
+    , text       >= 1.2 && < 2.2
+    , containers >= 0.6 && < 0.8
+  hs-source-dirs:   src
+  default-language:  Haskell2010
+  ghc-options:      -Wall
+
+test-suite facilguide-test
+  type:             exitcode-stdio-1.0
+  main-is:          Spec.hs
+  build-depends:
+      base       >= 4.7 && < 5
+    , facilguide
+    , text
+  hs-source-dirs:   test
+  default-language:  Haskell2010
+  ghc-options:      -Wall
